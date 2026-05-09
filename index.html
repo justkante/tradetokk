@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TradeTokk | Student Marketplace</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- Lucide Icons (CDN) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div id="splash-screen">
+        <div class="logo-container">
+            <span class="logo-shadow">TradeTokk</span>
+            <span class="logo-shadow-red">TradeTokk</span>
+            <span class="logo-text">TradeTokk</span>
+        </div>
+        <p style="margin-top: 20px; color: var(--text-secondary); font-weight: 500;">TikTok-Inspired Student Marketplace</p>
+    </div>
+
+    <!-- Main App Root -->
+    <div id="app" style="display: none;">
+        <!-- Content will be injected here or redirected -->
+    </div>
+
+    <!-- Scripts -->
+    <script type="module">
+        import { auth, onAuthStateChanged } from './js/firebase-config.js';
+        
+        // Initialize Lucide icons
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+
+        // Splash screen timeout and redirect
+        window.addEventListener('DOMContentLoaded', () => {
+            const splash = document.getElementById('splash-screen');
+            
+            setTimeout(() => {
+                splash.style.opacity = '0';
+                setTimeout(() => {
+                    splash.style.display = 'none';
+                    
+                    // Logic to redirect to home.html
+                    window.location.href = 'pages/home.html';
+                }, 500);
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Chat | TradeTokk</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .chat-container {
+            display: flex;
+            height: 100vh;
+            background-color: var(--bg-primary);
+        }
+
+        /* Sidebar / Conversation List */
+        .chat-sidebar {
+            width: 350px;
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            background-color: var(--bg-primary);
+        }
+
+        @media screen and (max-width: 768px) {
+            .chat-sidebar {
+                width: 100%;
+                position: fixed;
+                left: 0;
+                top: 0;
+                bottom: var(--bottom-nav-height);
+                z-index: 100;
+            }
+            .chat-sidebar.hidden {
+                display: none;
+            }
+            .chat-main {
+                width: 100%;
+                position: fixed;
+                left: 0;
+                top: 0;
+                bottom: 0;
+                z-index: 200;
+                background-color: var(--bg-primary);
+            }
+            .chat-main.hidden {
+                display: none;
+            }
+        }
+
+        .chat-sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .conversation-list {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .conversation-item {
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .conversation-item:hover {
+            background-color: var(--bg-tertiary);
+        }
+
+        .conversation-item.active {
+            background-color: var(--bg-secondary);
+            border-left: 3px solid var(--accent-primary);
+        }
+
+        .conv-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .conv-name {
+            font-weight: 600;
+            margin-bottom: 4px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .conv-time {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        .conv-last-msg {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Main Chat Area */
+        .chat-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--bg-primary);
+        }
+
+        .chat-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .back-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        @media screen and (max-width: 768px) {
+            .back-btn {
+                display: block;
+            }
+        }
+
+        .message-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message-bubble {
+            max-width: 70%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            position: relative;
+        }
+
+        .message-received {
+            align-self: flex-start;
+            background-color: var(--bg-tertiary);
+            border-bottom-left-radius: 4px;
+        }
+
+        .message-sent {
+            align-self: flex-end;
+            background-color: var(--accent-primary);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message-time {
+            font-size: 0.7rem;
+            margin-top: 5px;
+            opacity: 0.7;
+            text-align: right;
+        }
+
+        .chat-input-area {
+            padding: 20px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .chat-input-wrapper {
+            flex: 1;
+            position: relative;
+        }
+
+        .chat-input {
+            width: 100%;
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: 25px;
+            padding: 12px 20px;
+            color: var(--text-primary);
+            font-family: inherit;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+        }
+
+        .attach-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .send-btn {
+            background-color: var(--accent-primary);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .send-btn:active {
+            transform: scale(0.9);
+        }
+
+        .no-chat-selected {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            gap: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar (Desktop) -->
+        <aside class="sidebar">
+            <div class="logo-container" style="font-size: 1.5rem; margin-bottom: 30px;">
+                <span class="logo-text">TradeTokk</span>
+            </div>
+            <nav>
+                <a href="home.html" class="nav-link">
+                    <i data-lucide="home" class="nav-icon"></i> Home
+                </a>
+                <a href="shop.html" class="nav-link">
+                    <i data-lucide="shopping-bag" class="nav-icon"></i> Shop
+                </a>
+                <a href="wallet.html" class="nav-link">
+                    <i data-lucide="wallet" class="nav-icon"></i> Wallet
+                </a>
+                <a href="chat.html" class="nav-link active">
+                    <i data-lucide="message-circle" class="nav-icon"></i> Chat
+                </a>
+                <a href="profile.html" class="nav-link">
+                    <i data-lucide="user" class="nav-icon"></i> Profile
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="chat-container">
+                <!-- Conversation List -->
+                <div class="chat-sidebar" id="chat-sidebar">
+                    <div class="chat-sidebar-header">
+                        <h2>Messages</h2>
+                        <i data-lucide="edit"></i>
+                    </div>
+                    <div class="conversation-list" id="conversation-list">
+                        <!-- Conversations will be injected here -->
+                        <div style="text-align: center; padding: 40px;">
+                            <p style="color: var(--text-secondary);">Loading messages...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Window -->
+                <div class="chat-main hidden" id="chat-main">
+                    <!-- Default state: No chat selected -->
+                    <div class="no-chat-selected" id="no-chat-selected">
+                        <i data-lucide="message-square" style="width: 64px; height: 64px; opacity: 0.3;"></i>
+                        <p>Select a message to start chatting</p>
+                    </div>
+
+                    <!-- Active chat area -->
+                    <div id="active-chat" style="display: none; height: 100%; flex-direction: column;">
+                        <header class="chat-header">
+                            <button class="back-btn" id="back-to-list">
+                                <i data-lucide="arrow-left"></i>
+                            </button>
+                            <img src="" alt="" class="avatar" id="chat-avatar" style="width: 40px; height: 40px;">
+                            <div class="chat-header-info">
+                                <div id="chat-name" style="font-weight: 700;"></div>
+                                <div id="chat-status" style="font-size: 0.75rem; color: var(--success);">Online</div>
+                            </div>
+                        </header>
+
+                        <div class="message-area" id="message-area">
+                            <!-- Messages will be injected here -->
+                        </div>
+
+                        <div class="chat-input-area">
+                            <button class="attach-btn">
+                                <i data-lucide="image"></i>
+                            </button>
+                            <div class="chat-input-wrapper">
+                                <input type="text" class="chat-input" id="chat-input" placeholder="Type a message...">
+                            </div>
+                            <button class="send-btn" id="send-btn">
+                                <i data-lucide="send" style="width: 18px; height: 18px; margin-left: 2px;"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Nav (Mobile) -->
+        <nav class="bottom-nav">
+            <a href="home.html" class="nav-link">
+                <i data-lucide="home" class="nav-icon"></i>
+                <span>Home</span>
+            </a>
+            <a href="shop.html" class="nav-link">
+                <i data-lucide="shopping-bag" class="nav-icon"></i>
+                <span>Shop</span>
+            </a>
+            <a href="wallet.html" class="nav-link">
+                <i data-lucide="wallet" class="nav-icon"></i>
+                <span>Wallet</span>
+            </a>
+            <a href="chat.html" class="nav-link active">
+                <i data-lucide="message-circle" class="nav-icon"></i>
+                <span>Chat</span>
+            </a>
+            <a href="profile.html" class="nav-link">
+                <i data-lucide="user" class="nav-icon"></i>
+                <span>Profile</span>
+            </a>
+        </nav>
+    </div>
+
+    <script type="module" src="../js/chat.js"></script>
+</body>
+</html>

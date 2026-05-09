@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Shop | TradeTokk</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar (Desktop) -->
+        <aside class="sidebar">
+            <div class="logo-container" style="font-size: 1.5rem; margin-bottom: 30px;">
+                <span class="logo-text">TradeTokk</span>
+            </div>
+            <nav>
+                <a href="home.html" class="nav-link">
+                    <i data-lucide="home" class="nav-icon"></i> Home
+                </a>
+                <a href="shop.html" class="nav-link active">
+                    <i data-lucide="shopping-bag" class="nav-icon"></i> Shop
+                </a>
+                <a href="wallet.html" class="nav-link">
+                    <i data-lucide="wallet" class="nav-icon"></i> Wallet
+                </a>
+                <a href="chat.html" class="nav-link">
+                    <i data-lucide="message-circle" class="nav-icon"></i> Chat
+                </a>
+                <a href="profile.html" class="nav-link">
+                    <i data-lucide="user" class="nav-icon"></i> Profile
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="content-wrapper">
+                <header class="shop-header">
+                    <div class="search-container">
+                        <i data-lucide="search" class="search-icon"></i>
+                        <input type="text" id="search-input" class="search-input" placeholder="Search products...">
+                    </div>
+                    
+                    <div class="category-chips" id="category-chips">
+                        <div class="chip active" data-category="all">All</div>
+                        <div class="chip" data-category="Textbooks">Textbooks</div>
+                        <div class="chip" data-category="Electronics">Electronics</div>
+                        <div class="chip" data-category="Fashion">Fashion</div>
+                        <div class="chip" data-category="Food">Food</div>
+                        <div class="chip" data-category="Services">Services</div>
+                        <div class="chip" data-category="Dorm Essentials">Dorm</div>
+                    </div>
+                </header>
+
+                <div class="product-grid" id="product-grid">
+                    <!-- Products will be injected here -->
+                    <div style="grid-column: 1/-1; text-align: center; padding: 40px;">
+                        <p style="color: var(--text-secondary);">Loading products...</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Nav (Mobile) -->
+        <nav class="bottom-nav">
+            <a href="home.html" class="nav-link">
+                <i data-lucide="home" class="nav-icon"></i>
+                <span>Home</span>
+            </a>
+            <a href="shop.html" class="nav-link active">
+                <i data-lucide="shopping-bag" class="nav-icon"></i>
+                <span>Shop</span>
+            </a>
+            <a href="wallet.html" class="nav-link">
+                <i data-lucide="wallet" class="nav-icon"></i>
+                <span>Wallet</span>
+            </a>
+            <a href="chat.html" class="nav-link">
+                <i data-lucide="message-circle" class="nav-icon"></i>
+                <span>Chat</span>
+            </a>
+            <a href="profile.html" class="nav-link">
+                <i data-lucide="user" class="nav-icon"></i>
+                <span>Profile</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div id="product-modal" class="product-modal">
+        <div class="modal-header-btns">
+            <button id="close-modal" class="circle-btn">
+                <i data-lucide="x"></i>
+            </button>
+            <button id="share-modal" class="circle-btn">
+                <i data-lucide="share-2"></i>
+            </button>
+        </div>
+        
+        <div class="modal-body">
+            <div class="modal-gallery" id="modal-gallery">
+                <!-- Image here -->
+            </div>
+            
+            <div class="modal-content-info">
+                <div class="modal-price" id="modal-price"></div>
+                <h2 class="modal-title" id="modal-title"></h2>
+                
+                <div class="modal-vendor-row">
+                    <img src="" alt="" class="avatar" id="modal-vendor-avatar" style="width: 45px; height: 45px;">
+                    <div>
+                        <div id="modal-vendor-name" style="font-weight: 700;"></div>
+                        <div id="modal-vendor-role" style="font-size: 0.8rem; color: var(--text-secondary);">Verified Vendor</div>
+                    </div>
+                    <button class="btn btn-outline" style="margin-left: auto; padding: 6px 12px; font-size: 0.8rem;">Follow</button>
+                </div>
+                
+                <h3>Description</h3>
+                <p class="modal-desc" id="modal-desc"></p>
+                
+                <div style="margin-top: 20px;">
+                    <div style="display: flex; gap: 15px; color: var(--text-secondary); font-size: 0.9rem;">
+                        <span id="modal-likes"><i data-lucide="heart" style="width: 16px; vertical-align: middle;"></i> 0 likes</span>
+                        <span id="modal-saves"><i data-lucide="bookmark" style="width: 16px; vertical-align: middle;"></i> 0 saves</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="modal-footer">
+            <button class="btn btn-outline footer-btn" id="message-vendor-btn">
+                <i data-lucide="message-circle" style="margin-right: 8px;"></i> Message
+            </button>
+            <button class="btn btn-primary footer-btn" id="add-to-cart-btn">
+                Add to Cart
+            </button>
+        </div>
+    </div>
+
+    <script type="module" src="../js/shop.js"></script>
+</body>
+</html>

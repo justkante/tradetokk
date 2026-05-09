@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Wallet | TradeTokk</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .wallet-container {
+            padding: 20px 15px 80px;
+        }
+
+        .balance-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .balance-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(254, 44, 85, 0.1) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        .balance-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .balance-amount {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .wallet-actions {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .action-btn-large {
+            flex: 1;
+            flex-direction: column;
+            gap: 8px;
+            padding: 20px;
+            height: auto;
+            border-radius: 16px;
+        }
+
+        .action-btn-large i {
+            width: 24px;
+            height: 24px;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .transaction-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .transaction-item {
+            background-color: var(--bg-secondary);
+            padding: 15px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .tx-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .tx-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tx-type-credit { background-color: rgba(34, 197, 94, 0.1); color: var(--success); }
+        .tx-type-debit { background-color: rgba(254, 44, 85, 0.1); color: var(--accent-primary); }
+
+        .tx-details .tx-name {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .tx-details .tx-date {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .tx-amount {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .tx-amount.positive { color: var(--success); }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar (Desktop) -->
+        <aside class="sidebar">
+            <div class="logo-container" style="font-size: 1.5rem; margin-bottom: 30px;">
+                <span class="logo-text">TradeTokk</span>
+            </div>
+            <nav>
+                <a href="home.html" class="nav-link">
+                    <i data-lucide="home" class="nav-icon"></i> Home
+                </a>
+                <a href="shop.html" class="nav-link">
+                    <i data-lucide="shopping-bag" class="nav-icon"></i> Shop
+                </a>
+                <a href="wallet.html" class="nav-link active">
+                    <i data-lucide="wallet" class="nav-icon"></i> Wallet
+                </a>
+                <a href="chat.html" class="nav-link">
+                    <i data-lucide="message-circle" class="nav-icon"></i> Chat
+                </a>
+                <a href="profile.html" class="nav-link">
+                    <i data-lucide="user" class="nav-icon"></i> Profile
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="content-wrapper">
+                <div class="wallet-container">
+                    <div class="balance-card">
+                        <div class="balance-label">Total Balance</div>
+                        <div class="balance-amount" id="wallet-balance">$0.00</div>
+                    </div>
+
+                    <div class="wallet-actions">
+                        <button class="btn btn-primary action-btn-large" id="fund-btn">
+                            <i data-lucide="plus-circle"></i>
+                            <span>Fund</span>
+                        </button>
+                        <button class="btn btn-outline action-btn-large" id="withdraw-btn">
+                            <i data-lucide="arrow-up-right"></i>
+                            <span>Withdraw</span>
+                        </button>
+                    </div>
+
+                    <div class="section-title">
+                        <span>Recent Transactions</span>
+                        <a href="#" style="font-size: 0.8rem; color: var(--accent-secondary); text-decoration: none;">View All</a>
+                    </div>
+
+                    <div class="transaction-list" id="transaction-list">
+                        <!-- Transactions will be injected here -->
+                        <div style="text-align: center; padding: 20px;">
+                            <p style="color: var(--text-secondary);">No transactions yet.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Nav (Mobile) -->
+        <nav class="bottom-nav">
+            <a href="home.html" class="nav-link">
+                <i data-lucide="home" class="nav-icon"></i>
+                <span>Home</span>
+            </a>
+            <a href="shop.html" class="nav-link">
+                <i data-lucide="shopping-bag" class="nav-icon"></i>
+                <span>Shop</span>
+            </a>
+            <a href="wallet.html" class="nav-link active">
+                <i data-lucide="wallet" class="nav-icon"></i>
+                <span>Wallet</span>
+            </a>
+            <a href="chat.html" class="nav-link">
+                <i data-lucide="message-circle" class="nav-icon"></i>
+                <span>Chat</span>
+            </a>
+            <a href="profile.html" class="nav-link">
+                <i data-lucide="user" class="nav-icon"></i>
+                <span>Profile</span>
+            </a>
+        </nav>
+    </div>
+
+    <script type="module" src="../js/wallet.js"></script>
+</body>
+</html>

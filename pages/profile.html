@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Profile | TradeTokk</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .profile-container {
+            padding-bottom: 80px;
+        }
+
+        .profile-header {
+            padding: 40px 20px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .profile-avatar-container {
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .profile-avatar-large {
+            width: 100px;
+            height: 100px;
+            border: 3px solid var(--bg-secondary);
+        }
+
+        .edit-avatar-badge {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background-color: var(--accent-primary);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--bg-primary);
+            cursor: pointer;
+        }
+
+        .profile-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .profile-handle {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .profile-stats {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 20px;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .stat-value {
+            font-weight: 800;
+            font-size: 1.1rem;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .profile-bio {
+            font-size: 0.95rem;
+            max-width: 300px;
+            line-height: 1.4;
+            margin-bottom: 20px;
+        }
+
+        .profile-actions {
+            display: flex;
+            gap: 10px;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .profile-tab-bar {
+            display: flex;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            background-color: var(--bg-primary);
+            z-index: 10;
+        }
+
+        .profile-tab {
+            flex: 1;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .profile-tab.active {
+            color: var(--text-primary);
+        }
+
+        .profile-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 20%;
+            right: 20%;
+            height: 2px;
+            background-color: var(--text-primary);
+        }
+
+        .profile-content {
+            padding: 2px;
+        }
+
+        .product-grid-mini {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+        }
+
+        .grid-mini-item {
+            aspect-ratio: 3/4;
+            background-color: var(--bg-secondary);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .grid-mini-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .grid-mini-stats {
+            position: absolute;
+            bottom: 5px;
+            left: 8px;
+            color: white;
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+        }
+
+        /* Vendor FAB */
+        .add-product-fab {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background-color: var(--accent-primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(254, 44, 85, 0.4);
+            cursor: pointer;
+            z-index: 100;
+            border: none;
+        }
+
+        /* Form Styles in Modals */
+        .form-row {
+            margin-bottom: 15px;
+        }
+
+        .form-row label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .form-row input, .form-row textarea, .form-row select {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: inherit;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar (Desktop) -->
+        <aside class="sidebar">
+            <div class="logo-container" style="font-size: 1.5rem; margin-bottom: 30px;">
+                <span class="logo-text">TradeTokk</span>
+            </div>
+            <nav>
+                <a href="home.html" class="nav-link">
+                    <i data-lucide="home" class="nav-icon"></i> Home
+                </a>
+                <a href="shop.html" class="nav-link">
+                    <i data-lucide="shopping-bag" class="nav-icon"></i> Shop
+                </a>
+                <a href="wallet.html" class="nav-link">
+                    <i data-lucide="wallet" class="nav-icon"></i> Wallet
+                </a>
+                <a href="chat.html" class="nav-link">
+                    <i data-lucide="message-circle" class="nav-icon"></i> Chat
+                </a>
+                <a href="profile.html" class="nav-link active">
+                    <i data-lucide="user" class="nav-icon"></i> Profile
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="content-wrapper">
+                <div class="profile-container">
+                    <!-- Header -->
+                    <header class="profile-header">
+                        <div class="profile-avatar-container">
+                            <img src="https://via.placeholder.com/100" id="user-avatar" class="avatar profile-avatar-large">
+                            <input type="file" id="avatar-input" style="display: none;" accept="image/*">
+                            <div class="edit-avatar-badge" id="edit-avatar-btn">
+                                <i data-lucide="camera" style="width: 16px;"></i>
+                            </div>
+                        </div>
+                        <div id="avatar-progress-container" style="display: none; width: 100px; margin-top: 5px;">
+                            <div style="width: 100%; height: 2px; background-color: var(--bg-tertiary); border-radius: 1px; overflow: hidden;">
+                                <div id="avatar-bar" style="width: 0%; height: 100%; background-color: var(--accent-primary);"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="profile-name" id="user-name">Loading...</div>
+                        <div class="profile-handle" id="user-email">@username</div>
+                        
+                        <div class="profile-stats">
+                            <div class="stat-item">
+                                <span class="stat-value" id="count-products">0</span>
+                                <span class="stat-label">Products</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value" id="count-followers">0</span>
+                                <span class="stat-label">Followers</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value" id="count-following">0</span>
+                                <span class="stat-label">Following</span>
+                            </div>
+                        </div>
+
+                        <div class="profile-bio" id="user-bio">No bio yet.</div>
+
+                        <div class="profile-actions">
+                            <button class="btn btn-outline" style="flex: 1;" id="edit-profile-btn">Edit Profile</button>
+                            <button class="btn btn-outline" style="width: 50px;" id="logout-btn">
+                                <i data-lucide="log-out" style="width: 20px;"></i>
+                            </button>
+                        </div>
+                    </header>
+
+                    <!-- Tabs -->
+                    <nav class="profile-tab-bar">
+                        <div class="profile-tab active" data-tab="products">
+                            <i data-lucide="grid" style="width: 22px;"></i>
+                        </div>
+                        <div class="profile-tab" data-tab="saved">
+                            <i data-lucide="bookmark" style="width: 22px;"></i>
+                        </div>
+                        <div class="profile-tab" data-tab="orders">
+                            <i data-lucide="shopping-cart" style="width: 22px;"></i>
+                        </div>
+                    </nav>
+
+                    <!-- Tab Content -->
+                    <div class="profile-content">
+                        <div id="products-tab" class="product-grid-mini">
+                            <!-- User's products -->
+                        </div>
+                        <div id="saved-tab" class="product-grid-mini" style="display: none;">
+                            <!-- Saved products -->
+                        </div>
+                        <div id="orders-tab" style="display: none; padding: 20px; text-align: center;">
+                            <p style="color: var(--text-secondary);">No orders yet.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Nav (Mobile) -->
+        <nav class="bottom-nav">
+            <a href="home.html" class="nav-link">
+                <i data-lucide="home" class="nav-icon"></i>
+                <span>Home</span>
+            </a>
+            <a href="shop.html" class="nav-link">
+                <i data-lucide="shopping-bag" class="nav-icon"></i>
+                <span>Shop</span>
+            </a>
+            <a href="wallet.html" class="nav-link">
+                <i data-lucide="wallet" class="nav-icon"></i>
+                <span>Wallet</span>
+            </a>
+            <a href="chat.html" class="nav-link">
+                <i data-lucide="message-circle" class="nav-icon"></i>
+                <span>Chat</span>
+            </a>
+            <a href="profile.html" class="nav-link active">
+                <i data-lucide="user" class="nav-icon"></i>
+                <span>Profile</span>
+            </a>
+        </nav>
+
+        <!-- Vendor FAB -->
+        <button class="add-product-fab" id="add-product-fab" style="display: none;">
+            <i data-lucide="plus" style="width: 32px; height: 32px;"></i>
+        </button>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div id="edit-profile-modal" class="modal-overlay">
+        <div class="modal-content slide-up">
+            <h2 style="margin-bottom: 20px;">Edit Profile</h2>
+            <form id="edit-profile-form">
+                <div class="form-row">
+                    <label>Display Name</label>
+                    <input type="text" id="edit-display-name" required>
+                </div>
+                <div class="form-row">
+                    <label>Bio</label>
+                    <textarea id="edit-bio" rows="3" placeholder="Tell us about yourself..."></textarea>
+                </div>
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button type="button" class="btn btn-outline" style="flex: 1;" id="close-edit-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Product Modal -->
+    <div id="add-product-modal" class="modal-overlay">
+        <div class="modal-content slide-up">
+            <h2 style="margin-bottom: 20px;">Add New Product</h2>
+            <form id="add-product-form">
+                <div class="form-row">
+                    <label>Product Title</label>
+                    <input type="text" id="prod-title" required placeholder="e.g. Vintage Nike Hoodie">
+                </div>
+                <div class="form-row">
+                    <label>Price ($)</label>
+                    <input type="number" id="prod-price" required min="0" step="0.01">
+                </div>
+                <div class="form-row">
+                    <label>Category</label>
+                    <select id="prod-category" required>
+                        <option value="Fashion">Fashion</option>
+                        <option value="Textbooks">Textbooks</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Food">Food</option>
+                        <option value="Services">Services</option>
+                        <option value="Dorm Essentials">Dorm Essentials</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <label>Description</label>
+                    <textarea id="prod-desc" rows="3" required placeholder="Describe your item..."></textarea>
+                </div>
+                <div class="form-row">
+                    <label>Product Image</label>
+                    <input type="file" id="prod-image-file" accept="image/*" required>
+                </div>
+                <div id="upload-progress-container" style="display: none; margin-bottom: 15px;">
+                    <div style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 5px;">Uploading image... <span id="upload-percent">0%</span></div>
+                    <div style="width: 100%; height: 4px; background-color: var(--bg-tertiary); border-radius: 2px; overflow: hidden;">
+                        <div id="upload-bar" style="width: 0%; height: 100%; background-color: var(--accent-primary); transition: width 0.3s;"></div>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button type="button" class="btn btn-outline" style="flex: 1;" id="close-add-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary" style="flex: 1;" id="submit-prod-btn">Post Item</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="../js/profile.js"></script>
+</body>
+</html>
